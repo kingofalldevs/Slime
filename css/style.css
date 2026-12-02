@@ -86,8 +86,9 @@ textarea {
 
 body {
   background:
-    radial-gradient(900px circle at 75% 45%, rgba(68, 114, 240, 0.18), transparent 60%),
-    #0d2240;
+    radial-gradient(800px circle at 75% 45%, rgba(68, 114, 240, 0.22), transparent 60%),
+    radial-gradient(600px circle at 10% 90%, rgba(99, 60, 220, 0.12), transparent 60%),
+    #0b1c36;
 }
 
 nav {
@@ -101,6 +102,8 @@ nav {
   color: #fff;
   border-radius: 0 0 24px 24px;
 }
+
+
 
 nav ul {
   display: flex;
@@ -207,10 +210,24 @@ nav ul li:not(:first-child) {
   height: auto;
 }
 
+.cards-section {
+  background-color: #fff;
+  margin-top: 40px;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
 .hero-alt {
   margin-top: 40px;
-  background-image: url("../img/notes.png");
   border-radius: 120px 20px 20px 20px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.hero-alt.in {
+  opacity: 1;
+  transform: none;
 }
 
 .hero h1 {
