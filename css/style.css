@@ -174,28 +174,34 @@ nav ul li:not(:first-child) {
 }
 
 .hero {
+  position: relative;
   margin-top: 120px;
   width: 98%;
   margin-left: 1%;
   height: 650px;
   box-sizing: border-box;
   background-color: #10243A;
-  background-image: url("../img/student-2.png");
-  background-size: 83%;
-  background-position: right center;
-  background-repeat: no-repeat;
-  border-radius: 200px 80px 20px 20px;
+  border-radius: 20px 20px 20px 20px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 24px;
   color: #fff;
   text-align: left;
-  font-weight: 10;
-  padding: 0 20% 190px 12%;
+  padding: 90px 20% 190px 12%;
   font-family: "Manrope", system-ui, sans-serif;
 
+}
+
+.hero-card {
+  position: absolute;
+  top: 50%;
+  right: 40px;
+  transform: translateY(-50%);
+  width: 55%;
+  max-width: 640px;
+  height: auto;
 }
 
 .hero-alt {
@@ -221,6 +227,39 @@ nav ul li:not(:first-child) {
 .hero-actions {
   display: flex;
   gap: 16px;
+}
+
+.hero-trust {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 110px;
+  color: #64748B;
+}
+
+.hero-trust-count {
+  margin: 0;
+  font-size: 0.95em;
+  font-weight: 700;
+}
+
+.hero-partners {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 0.8em;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.hero-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 6px 14px;
+  font-size: 0.8em;
+  font-weight: 500;
+  border: 1px solid rgba(66, 129, 237, 0.5);
+  border-radius: 999px;
 }
 
 .hero button {
