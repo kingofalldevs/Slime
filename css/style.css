@@ -85,7 +85,9 @@ textarea {
    ========================================================================== */
 
 body {
-  background-color: #fff;
+  background:
+    radial-gradient(900px circle at 75% 45%, rgba(68, 114, 240, 0.18), transparent 60%),
+    #0d2240;
 }
 
 nav {
@@ -93,6 +95,7 @@ nav {
   top: 0;
   left: 1%;
   width: 98%;
+  z-index: 100;
   background-color: #10243A;
   padding: 24px 0;
   color: #fff;
