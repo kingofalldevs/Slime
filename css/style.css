@@ -197,24 +197,48 @@ nav ul li:not(:first-child) {
   text-align: left;
   padding: 90px 20% 190px 12%;
   font-family: "Manrope", system-ui, sans-serif;
-
+  overflow: hidden;
 }
 
-.hero-card {
+/* Video fills the hero as a background layer, clipped by its radius. */
+.hero-video {
   position: absolute;
-  top: 50%;
-  right: 40px;
-  transform: translateY(-50%);
-  width: 55%;
-  max-width: 640px;
-  height: auto;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* Dark scrim so the hero copy stays readable over the video. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 36, 58, 0.85) 0%,
+    rgba(16, 36, 58, 0.55) 55%,
+    rgba(16, 36, 58, 0.25) 100%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Keep hero content above the video and scrim. */
+.hero > h1,
+.hero > .hero-subtitle,
+.hero > .hero-actions,
+.hero > .hero-trust {
+  position: relative;
+  z-index: 1;
 }
 
 .cards-section {
   background-color: #fff;
-  margin-top: 40px;
-  padding-top: 80px;
-  padding-bottom: 80px;
+  margin-top: 0;
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 .hero-alt {
@@ -237,6 +261,313 @@ nav ul li:not(:first-child) {
 
 .hero-alt-flat {
   border-radius: 0;
+}
+
+.feature-cards {
+  display: flex;
+  gap: 24px;
+  padding: 0 1% 60px;
+}
+
+/* ===== Feature cards: page-peel reveal ===== */
+:root {
+  --peel-blue: #1e6fff;
+  --card-surface: #10243A;
+  --card-border: rgba(255, 255, 255, 0.12);
+}
+
+.feature-card {
+  flex: 1;
+  width: 100%;
+  height: 500px;
+  background-color: var(--card-surface);
+  color: #fff;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Manrope", system-ui, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Text pinned to the bottom-left, above the black base and never
+   covered by the peel, blue area, or flap. */
+.feature-card__text {
+  position: absolute;
+  left: 32px;
+  bottom: 40px;
+  right: 32px;
+  z-index: 3;
+}
+
+.feature-card h3 {
+  margin: 0 0 16px;
+  font-size: 1.5em;
+  font-weight: 700;
+}
+
+.feature-card p {
+  margin: 0;
+  line-height: 1.6;
+  opacity: 0.65;
+}
+
+/* Peel layer fills the card; geometry is defined in card-relative %.
+   Sits above the black base; text is raised above it via z-index. */
+.peel {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Single glass "Try it" button pinned to the top-right, above the peel. */
+.feature-card__badge {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: "Manrope", system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #eaf2ff;
+  background: rgba(120, 170, 255, 0.18);
+  border: 1px solid rgba(207, 227, 255, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: background 0.25s ease, color 0.25s ease,
+    opacity 0.3s var(--peel-ease), transform 0.3s var(--peel-ease);
+  transition-delay: 0s;
+}
+
+.feature-card:hover .feature-card__badge,
+.feature-card:focus-within .feature-card__badge {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.3s;
+}
+
+.feature-card__badge:hover {
+  background: #eaf2ff;
+  color: #10243A;
+}
+
+/* Shared timing for the peel. */
+.feature-card {
+  --peel-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --peel-dur: 0.55s;
+  outline: none;
+}
+
+.feature-card:focus-visible {
+  outline: 2px solid var(--peel-blue);
+  outline-offset: 2px;
+}
+
+/* Revealed triangle. Rest: collapsed to the top-right.
+   Open: crease from right edge @90% to top edge @50%.
+   Faded black background. */
+.peel__under {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(100% 0%, 100% 0%, 100% 0%);
+  transition: clip-path var(--peel-dur) var(--peel-ease);
+  background-color: transparent;
+  );
+}
+
+/* Shadow wrapper: drop-shadow lives here so clip-path on the flap
+   doesn't cut it off. Falls onto the blue along the crease. */
+.peel__flap-wrap {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 -8px 16px rgba(0, 0, 0, 0.6));
+  pointer-events: none;
+}
+
+/* Folded flap. Rest: collapsed. Open: triangle with tip at (30%, 55%),
+   the folded-back corner lying over the black along the crease. */
+.peel__flap {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(100% 0%, 100% 0%, 100% 0%);
+  transition: clip-path var(--peel-dur) var(--peel-ease);
+  background: linear-gradient(245deg, #3a3a3a 0%, #1f1f1f 100%);
+}
+
+/* Open state on hover / keyboard focus. */
+.feature-card:hover .peel__under,
+.feature-card:focus-within .peel__under {
+  clip-path: polygon(100% 90%, 100% 0%, 50% 0%);
+}
+
+.feature-card:hover .peel__flap,
+.feature-card:focus-within .peel__flap {
+  clip-path: polygon(100% 90%, 50% 0%, 30% 55%);
+}
+
+@media (max-width: 820px) {
+  .feature-cards {
+    flex-direction: column;
+  }
+
+  .feature-card {
+    height: 440px;
+  }
+}
+
+/* Touch devices can't hover: show the open state by default. */
+@media (hover: none) {
+  .peel__under {
+    clip-path: polygon(100% 90%, 100% 0%, 50% 0%);
+  }
+
+  .peel__flap {
+    clip-path: polygon(100% 90%, 50% 0%, 30% 55%);
+  }
+
+  .feature-card__badge {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reduced motion: jump straight to the final state, no transition. */
+@media (prefers-reduced-motion: reduce) {
+  .peel__under,
+  .peel__flap,
+  .feature-card__badge {
+    transition: none;
+  }
+}
+
+/* ===== Call to action ===== */
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  padding: 100px 1%;
+  background-color: #10243A;
+  color: #fff;
+  font-family: "Manrope", system-ui, sans-serif;
+}
+
+.cta h2 {
+  margin: 0;
+  font-size: 2.4em;
+  font-weight: 700;
+  max-width: 640px;
+}
+
+.cta p {
+  margin: 0;
+  max-width: 520px;
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+.cta-btn {
+  margin-top: 8px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background-color: #4281ed;
+  border: 2px solid #4281ed;
+  border-radius: 8px;
+  padding: 14px 40px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.cta-btn:hover {
+  background-color: #fff;
+  color: #4281ed;
+}
+
+/* ===== Footer ===== */
+.footer {
+  background-color: #0a1a2b;
+  color: #fff;
+  font-family: "Manrope", system-ui, sans-serif;
+}
+
+.footer__inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 70px 1% 50px;
+}
+
+.footer__brand h3 {
+  margin: 0 0 12px;
+  font-size: 1.6em;
+  font-weight: 700;
+}
+
+.footer__brand p {
+  margin: 0;
+  opacity: 0.7;
+}
+
+.footer__links {
+  display: flex;
+  gap: 60px;
+}
+
+.footer__links h4 {
+  margin: 0 0 16px;
+  font-size: 0.95em;
+  font-weight: 700;
+}
+
+.footer__links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer__links a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer__links a:hover {
+  color: #fff;
+}
+
+.footer__bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 24px 1%;
+  text-align: center;
+}
+
+.footer__bottom p {
+  margin: 0;
+  font-size: 0.85em;
+  opacity: 0.6;
+}
+
+@media (max-width: 820px) {
+  .footer__inner {
+    flex-direction: column;
+    gap: 40px;
+  }
 }
 
 .hero h1 {
